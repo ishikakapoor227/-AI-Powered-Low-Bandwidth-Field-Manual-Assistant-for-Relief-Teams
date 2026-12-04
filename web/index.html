@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRAEDGE Field Assistant</title><link rel="stylesheet" href="/static/style.css">
+</head><body>
+<header><b>ASTRAEDGE</b> <span id="who"></span> <button id="logout" hidden>Log out</button></header>
+<main>
+<section id="login">
+  <h2>Sign in</h2>
+  <input id="user" placeholder="Username" autocomplete="username">
+  <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn">Log in</button><p id="loginErr" class="err"></p>
+</section>
+<section id="app" hidden>
+  <nav><button id="tabAsk" class="on">Ask</button><button id="tabLog" hidden>Log</button></nav>
+  <div id="ask">
+    <textarea id="q" rows="3" placeholder="Type your question (or use the mic / camera)"></textarea>
+    <div class="row">
+      <button id="mic">🎤 Record</button>
+      <label class="btn">📷 Photo<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+      <select id="lang"><option value="en">English audio</option><option value="hi">Hindi audio</option></select>
+    </div>
+    <p id="attach" class="muted"></p>
+    <button id="send" class="primary">Ask</button>
+    <div id="answer"></div>
+    <pre id="cite" hidden></pre>
+  </div>
+  <div id="log" hidden>
+    <label><input type="checkbox" id="maskLog"> Mask phone numbers and emails</label> <button id="reload">Reload</button>
+    <div id="logRows"></div>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body></html>

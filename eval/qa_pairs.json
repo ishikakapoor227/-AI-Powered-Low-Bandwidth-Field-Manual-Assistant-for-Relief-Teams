@@ -1,0 +1,180 @@
+[
+ {
+  "question": "How do I start the HG-2500 generator?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p2_s1"
+  ]
+ },
+ {
+  "question": "Where should I place the generator?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p1_s1"
+  ]
+ },
+ {
+  "question": "Can I run a generator indoors? Carbon monoxide risk",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p1_s2"
+  ]
+ },
+ {
+  "question": "How do I stop the generator?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p2_s3"
+  ]
+ },
+ {
+  "question": "How do I refuel the generator safely?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p2_s4"
+  ]
+ },
+ {
+  "question": "How do I connect appliances to the generator?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p2_s2"
+  ]
+ },
+ {
+  "question": "What is the rated output of the HG-2500?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p3_s4"
+  ]
+ },
+ {
+  "question": "How much engine oil does the HG-3500 need?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p3_s5"
+  ]
+ },
+ {
+  "question": "I smell fuel near the generator, what should I do?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p3_s2"
+  ]
+ },
+ {
+  "question": "The generator housing is cracked and the cord is frayed",
+  "role": "volunteer",
+  "expected_chunks": [
+   "gen_manual_p3_s3"
+  ]
+ },
+ {
+  "question": "How long should I boil water to make it safe?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "water_guide_p1_s2"
+  ]
+ },
+ {
+  "question": "How do I use chlorine tablets to treat water?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "water_guide_p1_s3"
+  ]
+ },
+ {
+  "question": "The water is cloudy, how do I prepare it for treatment?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "water_guide_p1_s1"
+  ]
+ },
+ {
+  "question": "How do I store treated drinking water?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "water_guide_p2_s1"
+  ]
+ },
+ {
+  "question": "Can I drink floodwater if I boil it?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "water_guide_p2_s2"
+  ]
+ },
+ {
+  "question": "How should I wash my hands in the field?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "water_guide_p2_s3"
+  ]
+ },
+ {
+  "question": "What should I do to prepare before a cyclone?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "ndma_guidance_p1_s1"
+  ]
+ },
+ {
+  "question": "What should I do during a flood?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "ndma_guidance_p1_s2"
+  ]
+ },
+ {
+  "question": "There is a fallen power line near the flood water",
+  "role": "volunteer",
+  "expected_chunks": [
+   "ndma_guidance_p1_s3"
+  ]
+ },
+ {
+  "question": "What should I do after a flood?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "ndma_guidance_p2_s1"
+  ]
+ },
+ {
+  "question": "Someone is bleeding badly, what is the first aid?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "firstaid_card_p1_s1"
+  ]
+ },
+ {
+  "question": "How do I treat a burn?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "firstaid_card_p1_s2"
+  ]
+ },
+ {
+  "question": "My equipment model is not in the manuals, can I use it?",
+  "role": "volunteer",
+  "expected_chunks": [
+   "field_ops_p1_s2"
+  ]
+ },
+ {
+  "question": "Where is the nearest supply depot? List the depots",
+  "role": "team_lead",
+  "expected_chunks": [
+   "depot_list_p1_s1",
+   "depot_list_p1_s2",
+   "depot_list_p1_s3",
+   "depot_list_p1_s4"
+  ]
+ },
+ {
+  "question": "Who is the Medical Officer and what is their phone number?",
+  "role": "team_lead",
+  "expected_chunks": [
+   "contact_dir_p1_s2"
+  ]
+ }
+]

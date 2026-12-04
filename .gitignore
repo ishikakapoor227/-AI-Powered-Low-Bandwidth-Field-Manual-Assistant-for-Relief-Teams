@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+index/
+audio_out/
+*.db
+.pytest_cache/
+eval/results.*

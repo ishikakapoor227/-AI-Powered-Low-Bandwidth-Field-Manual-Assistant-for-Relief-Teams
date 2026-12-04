@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+requests>=2.31
+numpy>=1.26
+PyJWT>=2.8
+# testing / fixtures
+pytest>=8.0
+httpx>=0.27
+pillow>=10.1
