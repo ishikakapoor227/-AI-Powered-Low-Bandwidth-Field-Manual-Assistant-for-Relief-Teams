@@ -25,17 +25,19 @@ _load_env_file()
 NEXUS_BASE_URL = os.getenv("NEXUS_BASE_URL", "https://nexusapi.navigatelabs.ai/v1")
 NEXUS_API_KEY = os.getenv("NEXUS_API_KEY", "")
 MOCK = os.getenv("NEXUS_MOCK", "0") == "1"      # offline demo / tests only. Never used silently.
+LOCAL = os.getenv("LOCAL_MODE", "0") == "1"     # local models (Ollama + faster-whisper + Piper)
 
 MODELS = {
-    "llm": os.getenv("LLM_MODEL", "gpt-4.1-nano"),             # answer generation (strict JSON)
-    "vision": os.getenv("VISION_MODEL", "gpt-4.1-nano"),       # equipment photo -> JSON
-    "embed": os.getenv("EMBED_MODEL", "text-embedding-3-small"),
-    "stt": os.getenv("STT_MODEL", "whisper-1"),
-    "tts": os.getenv("TTS_MODEL", "gemini-2.5-flash-tts"),
+    "llm": os.getenv("LLM_MODEL", "llama3.1:8b" if LOCAL else "gpt-4.1-nano"),
+    "vision": os.getenv("VISION_MODEL", "llava:7b" if LOCAL else "gpt-4.1-nano"),
+    "embed": os.getenv("EMBED_MODEL", "nomic-embed-text" if LOCAL else "text-embedding-3-small"),
+    "stt": os.getenv("STT_MODEL", "base" if LOCAL else "whisper-1"),
+    "tts": os.getenv("TTS_MODEL", "en_US-lessac-medium" if LOCAL else "gemini-2.5-flash-tts"),
 }
 TTS_VOICE = os.getenv("TTS_VOICE", "alloy")
 NEXUS_MAX_RPM = int(os.getenv("NEXUS_MAX_RPM", "15"))           # client-side throttle (avoids HTTP 429)
 NEXUS_TIMEOUT = int(os.getenv("NEXUS_TIMEOUT", "60"))
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 
 # ---------------------------------------------------------------- Answer budget (hard limits)
 MAX_WORDS = 100          # words in the written answer (steps + numbers + citation ids)
@@ -68,4 +70,8 @@ ROLE_TEAM_LEAD = "team_lead"
 
 
 def mode_label():
-    return "MOCK (offline demo - not real model output)" if MOCK else "LIVE (Nexus AI)"
+    if MOCK:
+        return "MOCK (offline demo - not real model output)"
+    if LOCAL:
+        return "LOCAL (Ollama + faster-whisper + Piper)"
+    return "LIVE (Nexus AI)"

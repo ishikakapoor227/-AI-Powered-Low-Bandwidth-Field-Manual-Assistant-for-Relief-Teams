@@ -196,17 +196,20 @@ _client = None
 
 
 def get_client():
-    """The shared client. Mock mode must be switched on explicitly (NEXUS_MOCK=1); it is never automatic."""
+    """The shared client. Modes: NEXUS_MOCK=1, LOCAL_MODE=1, or Nexus API (default)."""
     global _client
     if _client is not None:
         return _client
     if config.MOCK:
         from .mock_nexus import MockNexus
         _client = MockNexus()
+    elif config.LOCAL:
+        from .local_client import get_local_client
+        _client = get_local_client()
     else:
         if not config.NEXUS_API_KEY:
             raise NexusError("NEXUS_API_KEY is not set. Put it in a .env file (see .env.example), "
-                             "or set NEXUS_MOCK=1 for an offline demo.")
+                             "or set NEXUS_MOCK=1 or LOCAL_MODE=1 for offline demo.")
         _client = NexusClient()
     return _client
 
