@@ -28,7 +28,7 @@ MOCK = os.getenv("NEXUS_MOCK", "0") == "1"      # offline demo / tests only. Nev
 LOCAL = os.getenv("LOCAL_MODE", "0") == "1"     # local models (Ollama + faster-whisper + Piper)
 
 MODELS = {
-    "llm": os.getenv("LLM_MODEL", "llama3.1:8b" if LOCAL else "gpt-4.1-nano"),
+    "llm": os.getenv("LLM_MODEL", "llama3-8b-instruct" if LOCAL else "gpt-4.1-nano"),
     "vision": os.getenv("VISION_MODEL", "llava:7b" if LOCAL else "gpt-4.1-nano"),
     "embed": os.getenv("EMBED_MODEL", "nomic-embed-text" if LOCAL else "text-embedding-3-small"),
     "stt": os.getenv("STT_MODEL", "base" if LOCAL else "whisper-1"),
